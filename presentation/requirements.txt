@@ -1,0 +1,4 @@
+# Python packages for rendering the talk (tested on Python 3.12 and 3.13). System tools: see README.md.
+manim==0.22.1
+manim-slides==5.7.1
+numpy==2.5.4
