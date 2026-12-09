@@ -411,7 +411,7 @@ class SonicTalk(Slide):
 
     # 10 --------------------------------------------------------------
     def generalization(self):
-        self.next_slide(notes="Now the real question. Does it know how to play Sonic, or does it know Green "
+        self.section(notes="Now the real question. Does it know how to play Sonic, or does it know Green "
                         "Hill 1? Sonic 1 has 17 acts across 6 zones. Following the 2018 contest, 4 acts are "
                         "held out as a test: never trained on, looked at only at the end.")
         h = heading("8", "Does it generalize?")
@@ -520,7 +520,7 @@ class SonicTalk(Slide):
 
     # 13 --------------------------------------------------------------
     def closing(self):
-        self.next_slide(notes="What I took away. A working pipeline gets a competent single-level player in "
+        self.section(notes="What I took away. A working pipeline gets a competent single-level player in "
                         "nine minutes of training. But generalization is the hard part: the contest's best "
                         "entries also stayed far below humans. Next: validation acts with early stopping, "
                         "data augmentation, and more levels from Sonic 2.")

@@ -18,6 +18,10 @@ Python packages, from the repo root:
 
     pip install -r presentation/requirements.txt
 
+Tested with Python 3.12 and 3.13. `manim-slides present` (the full-screen player) also needs a
+Qt binding, which is large, so it isn't in the requirements: `pip install pyside6`. Rendering and
+the HTML export work without it.
+
 ## Assets
 
 The game screenshots and demo clips in `presentation/assets/` are not in git, because they
