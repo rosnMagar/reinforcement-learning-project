@@ -239,6 +239,7 @@ presentation/assets/*.mp4
 presentation/media/
 presentation/slides/
 presentation/*.html
+presentation/*_assets/
 
 # AI assistant files
 .claude/
