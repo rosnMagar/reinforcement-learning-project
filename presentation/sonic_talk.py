@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from manim import (DL, AnimationGroup, DOWN, LEFT, ORIGIN, RIGHT, UL, UP, UR, Arrow, Axes, Create, CurvedArrow, DashedLine,
+from manim import (DL, AnimationGroup, DOWN, LEFT, RIGHT, UL, UP, UR, Arrow, Axes, Create, DashedLine,
                    DecimalNumber, Dot, FadeIn, FadeOut, GrowFromEdge, Group, ImageMobject, Indicate,
                    LaggedStart, Line, MathTex, MoveAlongPath, Rectangle, RoundedRectangle, Text, Transform,
                    ValueTracker, VGroup, VMobject, Write, always_redraw, config, linear, smooth)
@@ -477,9 +477,7 @@ class SonicTalk(Slide):
         peak = ax.c2p(2, ck[1][2])
         ring = Dot(peak, radius=0.2, color=GOLD, fill_opacity=0).set_stroke(GOLD, 3)
         note = T("test peaks at 2M: 1,741", 24, GOLD).move_to(ax.c2p(2.6, 350))
-        pointer = DashedLine(note.get_top() + UP * 0.08 + LEFT * (note.width / 2 - 0.0) + RIGHT * 0.0,
-                             ring.get_bottom(), color=GOLD, stroke_width=2)
-        pointer.put_start_and_end_on(ax.c2p(2, 520), ring.get_bottom())
+        pointer = DashedLine(ax.c2p(2, 520), ring.get_bottom(), color=GOLD, stroke_width=2)
         self.play(Create(ring), Create(pointer), FadeIn(note))
 
         self.next_slide(notes="Why not just keep the 2 million checkpoint? Because we only know it's best by "
@@ -539,7 +537,8 @@ class SonicTalk(Slide):
                                 "more variety: Sonic 2's acts",
                                 "a deeper network (IMPALA)"], 26)
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
-        VGroup(left, right).arrange(RIGHT, buff=1.2, aligned_edge=UP).next_to(h, DOWN, buff=0.8).set_x(0)
+        cols = VGroup(left, right).arrange(RIGHT, buff=1.0, aligned_edge=UP)
+        cols.scale_to_fit_width(min(cols.width, 12.8)).next_to(h, DOWN, buff=0.8).set_x(0)
         self.play(FadeIn(h), FadeIn(left[0]))
         self.play(LaggedStart(*[FadeIn(b, shift=RIGHT * 0.2) for b in left[1]], lag_ratio=0.3), run_time=1.8)
         self.play(FadeIn(right[0]))
