@@ -218,3 +218,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Game ROMs: copyrighted, never commit
+roms/
+*.gen
+*.smd
+integrations/**/rom.md
+integrations/**/rom.bin
+
+# Training outputs
+experiments/
+runs/
+# Save states are snapshots of the console's memory (game code/graphics):
+# rebuild them with scripts/make_states.py instead of committing them
+integrations/**/*.state
+
+# Game footage and screenshots (copyrighted): rebuild with presentation/make_assets.py
+presentation/assets/*.png
+presentation/assets/*.mp4
+presentation/media/
+presentation/slides/
+presentation/*.html
+
+# AI assistant files
+.claude/
+CLAUDE.md
